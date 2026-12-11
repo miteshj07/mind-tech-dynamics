@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { sanitizeInlineHtml } from '@/lib/sanitize';
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { useCms } from '@/cms/context/CmsContext';
+import SalesforceReviews from '@/components/layout/SalesforceReviews';
 interface Testimonial {
   quote: string;
   author: string;
@@ -93,6 +94,10 @@ const Testimonials = () => {
           <div className="flex justify-center space-x-2 mt-4">
             {testimonials.map((_, index) => <button key={index} onClick={() => goToSlide(index)} className={`w-3 h-3 rounded-full transition-all duration-300 ${index === activeIndex ? 'bg-brand w-6' : 'bg-gray-300'}`} aria-label={`Go to testimonial ${index + 1}`} />)}
           </div>
+        </div>
+
+        <div className="mt-12">
+          <SalesforceReviews />
         </div>
       </div>
     </section>;

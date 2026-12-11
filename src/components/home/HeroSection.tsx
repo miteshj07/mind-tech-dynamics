@@ -5,6 +5,7 @@ import { ArrowRight, Sparkles, ShieldCheck, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { useCms } from '@/cms/context/CmsContext';
+import { SALESFORCE_LISTING_URL } from '@/lib/utils';
 
 const HeroSection = () => {
   const { data } = useCms();
@@ -158,7 +159,7 @@ const HeroSection = () => {
               transition={{ delay: 1.1, duration: 0.8 }}
             >
               <a
-                href="https://www.salesforce.com/trailblazer/mjain31"
+                href={SALESFORCE_LISTING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#00A1E0]/40 bg-[#00A1E0]/5 text-[#00A1E0] text-sm font-semibold hover:bg-[#00A1E0]/10 transition-colors"

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, Quote } from 'lucide-react';
 import Seo from '@/components/layout/Seo';
+import SalesforceReviews from '@/components/layout/SalesforceReviews';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useContactForm } from '@/hooks/useContactForm';
@@ -251,6 +252,10 @@ const SalesforceConsultant = () => {
                 James C, VP of Marketing, Stock News Network LLC
               </figcaption>
             </figure>
+
+            <div className="mt-6">
+              <SalesforceReviews />
+            </div>
           </div>
         </section>
 
