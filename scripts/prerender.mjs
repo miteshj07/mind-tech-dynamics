@@ -43,6 +43,8 @@ const SB_KEY = 'sb_publishable_EsIXaQP9xnMWmfy6DS0kiw_9rubIkga';
 const STATIC_ROUTES = [
   '/',
   '/services',
+  '/salesforce-consultant',
+  '/salesforce-development',
   '/agentforce',
   '/agentforce-implementation',
   '/apollo-io-salesforce-integration',
@@ -68,7 +70,6 @@ const STATIC_ROUTES = [
   '/groundtruth-vs-demandtools',
   '/careers',
   '/contact-us',
-  '/salesforce-consultant',
   '/privacy-policy',
   '/anti-spam-policy',
   '/terms-of-service',

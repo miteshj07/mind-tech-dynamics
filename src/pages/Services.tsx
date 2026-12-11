@@ -1,9 +1,10 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import PageHeader from '@/components/layout/PageHeader';
 import ContactCTA from '@/components/layout/ContactCTA';
 import Seo from '@/components/layout/Seo';
-import { Code, Laptop, Link2, FileSearch, ShieldCheck, Lightbulb, CheckCircle, Bot, Workflow } from 'lucide-react';
+import { Code, Laptop, Link2, FileSearch, ShieldCheck, Lightbulb, CheckCircle, Bot, Workflow, ArrowRight } from 'lucide-react';
 
 interface ServiceDetailProps {
   title: string;
@@ -11,9 +12,10 @@ interface ServiceDetailProps {
   icon: React.ReactNode;
   features: string[];
   benefits: string[];
+  link?: { label: string; path: string };
 }
 
-const ServiceDetail = ({ title, description, icon, features, benefits }: ServiceDetailProps) => {
+const ServiceDetail = ({ title, description, icon, features, benefits, link }: ServiceDetailProps) => {
   return (
     <div className="py-16 border-b border-gray-200">
       <div className="container mx-auto px-4">
@@ -32,6 +34,11 @@ const ServiceDetail = ({ title, description, icon, features, benefits }: Service
                 </li>
               ))}
             </ul>
+            {link && (
+              <Link to={link.path} className="text-brand font-semibold hover:underline inline-flex items-center gap-1">
+                {link.label} <ArrowRight size={16} />
+              </Link>
+            )}
           </div>
           
           <div className="bg-gray-50 p-8 rounded-xl">
@@ -63,7 +70,7 @@ const serviceListSchema = {
     { '@type': 'ListItem', position: 1, name: 'Agentforce Implementation', url: 'https://www.meethemind.com/agentforce' },
     { '@type': 'ListItem', position: 2, name: 'B2B Lead-Generation Automation', url: 'https://www.meethemind.com/b2b-lead-generation' },
     { '@type': 'ListItem', position: 3, name: 'CRM Implementation', url: 'https://www.meethemind.com/services' },
-    { '@type': 'ListItem', position: 4, name: 'Salesforce Customization', url: 'https://www.meethemind.com/services' },
+    { '@type': 'ListItem', position: 4, name: 'Salesforce Customization', url: 'https://www.meethemind.com/salesforce-development' },
     { '@type': 'ListItem', position: 5, name: 'Salesforce Integration', url: 'https://www.meethemind.com/services' },
     { '@type': 'ListItem', position: 6, name: 'Data Migration', url: 'https://www.meethemind.com/services' },
     { '@type': 'ListItem', position: 7, name: 'Salesforce Support & Maintenance', url: 'https://www.meethemind.com/services' },
@@ -76,6 +83,7 @@ const Services = () => {
       title: "Agentforce Implementation",
       description: "We design and deploy Salesforce Agentforce AI agents that qualify leads, resolve service cases 24/7, and automate CRM tasks, grounded in your real Salesforce data.",
       icon: <Bot size={48} />,
+      link: { label: 'Agentforce implementation', path: '/agentforce-implementation' },
       features: [
         "Agent use-case scoping and guardrails",
         "Data and knowledge grounding in Salesforce",
@@ -96,6 +104,7 @@ const Services = () => {
       title: "B2B Lead-Generation Automation",
       description: "We build automated Apollo.io-to-Salesforce lead workflows, enrichment, deduplication, routing, and scoring, so your pipeline fills itself and no lead slips through the cracks.",
       icon: <Workflow size={48} />,
+      link: { label: 'B2B lead-generation automation', path: '/b2b-lead-generation' },
       features: [
         "Apollo.io to Salesforce integration",
         "Lead enrichment and field mapping",
@@ -116,6 +125,7 @@ const Services = () => {
       title: "CRM Implementation",
       description: "We deliver end-to-end Salesforce implementation services tailored to your unique business requirements, ensuring a smooth transition and rapid adoption across your organization.",
       icon: <Laptop size={48} />,
+      link: { label: 'Hire a Salesforce consultant', path: '/salesforce-consultant' },
       features: [
         "Comprehensive needs assessment and solution design",
         "Custom configuration and development",
@@ -136,6 +146,7 @@ const Services = () => {
       title: "Customization",
       description: "We extend Salesforce beyond its out-of-the-box capabilities with custom development tailored to your specific business processes and industry requirements.",
       icon: <Code size={48} />,
+      link: { label: 'Salesforce development services', path: '/salesforce-development' },
       features: [
         "Custom object and field creation",
         "Lightning component development",
@@ -156,6 +167,7 @@ const Services = () => {
       title: "Integration",
       description: "We seamlessly connect Salesforce with your existing systems and third-party applications to create a unified business ecosystem with smooth data flow.",
       icon: <Link2 size={48} />,
+      link: { label: 'Salesforce QuickBooks integration', path: '/salesforce-quickbooks-integration' },
       features: [
         "API development and implementation",
         "Middleware configuration",
@@ -241,6 +253,7 @@ const Services = () => {
               icon={service.icon}
               features={service.features}
               benefits={service.benefits}
+              link={service.link}
             />
           ))}
           

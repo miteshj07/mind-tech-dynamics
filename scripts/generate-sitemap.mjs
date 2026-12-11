@@ -12,6 +12,8 @@ const DIST = 'dist';
 const STATIC_ROUTES = [
   '/',
   '/services',
+  '/salesforce-consultant',
+  '/salesforce-development',
   '/agentforce',
   '/agentforce-implementation',
   '/apollo-io-salesforce-integration',
@@ -72,7 +74,7 @@ const allRoutes = [...STATIC_ROUTES, ...blogRoutes, ...caseStudyRoutes].filter(
 );
 
 // ── Priority + changefreq ─────────────────────────────────────────────────────
-const HIGH_PRIORITY = /^\/(services|agentforce|agentforce-implementation|apollo-io-salesforce-integration|salesforce-quickbooks-integration|recurly-salesforce-integration|chargent-salesforce-integration|salesforce-revops|salesforce-health-check|salesforce-data-cloud|b2b-lead-generation)$/;
+const HIGH_PRIORITY = /^\/(services|salesforce-consultant|salesforce-development|agentforce|agentforce-implementation|apollo-io-salesforce-integration|salesforce-quickbooks-integration|recurly-salesforce-integration|chargent-salesforce-integration|salesforce-revops|salesforce-health-check|salesforce-data-cloud|b2b-lead-generation)$/;
 
 const priority = (r) =>
   r === '/' ? '1.0'

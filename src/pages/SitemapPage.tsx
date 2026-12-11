@@ -18,6 +18,8 @@ const sections = [
   {
     heading: 'Services',
     links: [
+      { label: 'Salesforce Consultant', path: '/salesforce-consultant' },
+      { label: 'Salesforce Development', path: '/salesforce-development' },
       { label: 'Agentforce Implementation', path: '/agentforce' },
       { label: 'B2B Lead-Generation Automation', path: '/b2b-lead-generation' },
       { label: 'Apollo.io Salesforce Integration', path: '/apollo-io-salesforce-integration' },

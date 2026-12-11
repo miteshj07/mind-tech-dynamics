@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, Quote } from 'lucide-react';
 import Seo from '@/components/layout/Seo';
 import { Input } from '@/components/ui/input';
@@ -6,8 +7,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { useContactForm } from '@/hooks/useContactForm';
 import { CALENDLY_URL, useCalendly } from '@/hooks/useCalendly';
 
-// Paid-traffic landing page: one offer (senior Salesforce help), one action
-// (book a call or send a note). No site menu or footer, see BARE_ROUTES in App.tsx.
+// Ranks for "Salesforce consultant" searches and is the Google Ads landing page:
+// one offer (senior Salesforce help), one action (book a call or send a note).
 
 const BookButton = ({ label = 'Book a free 30-minute call' }: { label?: string }) => (
   <a href="#book" data-cta className="btn-primary gap-2 text-base">
@@ -37,14 +38,17 @@ const builds = [
   {
     title: 'Custom apps',
     body: 'Apps built on Salesforce with Apex and Lightning Web Components, including two products of our own, DealPulse and GroundTruth.',
+    link: { label: 'Salesforce development', path: '/salesforce-development' },
   },
   {
     title: 'Integrations',
     body: 'Accounting, billing, Microsoft 365 and any system with an API, connected so data moves on its own.',
+    link: { label: 'QuickBooks integration', path: '/salesforce-quickbooks-integration' },
   },
   {
     title: 'AI on Salesforce',
     body: 'Agentforce agents and prompt templates, and Salesforce connected to Claude so your team can ask questions of its own data.',
+    link: { label: 'Agentforce implementation', path: '/agentforce-implementation' },
   },
 ];
 
@@ -54,18 +58,21 @@ const cases = [
     title: 'Student self-service portal',
     before: 'Students emailed their coach to ask how they were doing, and coaches answered one email at a time.',
     after: 'Each student signs in to a portal on Salesforce and sees their own progress, schedule and what is due next.',
+    path: '/case-studies/a-student-self-service-portal-on-a-salesforce-site',
   },
   {
     client: 'Lakewood University',
     title: 'QuickBooks Online and Salesforce, two-way',
     before: 'Tuition, scholarships and refunds were re-keyed by hand between Salesforce and QuickBooks.',
     after: 'Enrollment creates the invoice automatically, and payments, refunds and balances show on each student record.',
+    path: '/case-studies/two-way-quickbooks-salesforce-integration',
   },
   {
     client: 'Adam Mesh Trading Group',
     title: 'Recurring billing inside Sales Cloud',
     before: 'Renewals were processed manually and failed card payments were never followed up.',
     after: 'Renewals run on their own across four subscription terms, and failed payments are retried automatically.',
+    path: '/case-studies/automated-subscription-billing-with-chargent',
   },
 ];
 
@@ -83,19 +90,60 @@ const certifications = [
   'Einstein Analytics',
 ];
 
+const faqs = [
+  {
+    q: 'What does a Salesforce consultant do?',
+    a: 'A Salesforce consultant works out how Salesforce should support your business, then sets it up: the data, the screens, the automation, the reports and the connections to your other systems. Some consultants only advise. I do the building as well.',
+  },
+  {
+    q: 'Do I need a Salesforce consultant or a Salesforce developer?',
+    a: 'A consultant decides what should be built and configures Salesforce. A developer writes code for what configuration cannot do. If you are not sure, start with the problem you want solved. I do both, so you do not have to choose before the first call.',
+  },
+  {
+    q: 'Do you charge by the hour?',
+    a: 'No. The first 30-minute call is free. After that you get a written scope with a fixed price and a delivery date, and nothing starts until you agree to it.',
+  },
+  {
+    q: 'Should I hire an independent consultant or a large consulting firm?',
+    a: 'A large firm suits a rollout that needs many people at once. A senior independent consultant suits a defined piece of work, such as an integration, a portal, an automation or an org that needs sorting out, where you want to talk directly to the person building it.',
+  },
+  {
+    q: 'How long does a Salesforce project take?',
+    a: 'A typical integration takes 7 to 10 days. Bigger pieces, such as a portal or a custom app, take longer. You get the delivery date in writing before work starts.',
+  },
+  {
+    q: 'Do you work with companies in the United States?',
+    a: 'Yes. The projects on this page were delivered for US organizations, including Lakewood University in Ohio and Adam Mesh Trading Group in New York.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Salesforce Consultant',
+    serviceType: 'Salesforce consulting',
+    provider: { '@type': 'Organization', name: 'Meet The Mind Technologies', url: 'https://www.meethemind.com/' },
+    areaServed: ['United States', 'United Kingdom', 'Australia'],
+    description: 'Senior Salesforce consulting and hands-on delivery: Sales Cloud, Service Cloud, Experience Cloud, custom apps, integrations and Agentforce.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
 const SalesforceConsultant = () => {
   useCalendly();
   const { handleSubmit, isSubmitting, formSuccess } = useContactForm();
   const [form, setForm] = useState({ name: '', email: '', message: '', website: '' });
 
-  // Ad landing page: keep it out of search results so it does not compete with the main site.
-  useEffect(() => {
-    const meta = document.createElement('meta');
-    meta.name = 'robots';
-    meta.content = 'noindex';
-    document.head.appendChild(meta);
-    return () => { meta.remove(); };
-  }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -108,33 +156,26 @@ const SalesforceConsultant = () => {
   return (
     <>
       <Seo
-        title="Salesforce Consultant and Developer | Meet The Mind"
-        description="Sales Cloud, Service Cloud, Experience Cloud, custom apps, integrations and AI. Fixed price, delivered by one senior Salesforce developer."
+        title="Salesforce Consultant for Hire | Meet The Mind"
+        description="Hire a senior, 5x certified Salesforce consultant with 10+ years on the platform. Sales Cloud, Service Cloud, portals and integrations at a fixed price."
         canonical="/salesforce-consultant"
+        jsonLd={jsonLd}
       />
 
-      <header className="border-b border-gray-100 bg-white">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <img src="/brand/mtm-logo.png" alt="Meet The Mind Technologies" className="h-10 w-auto" />
-          <a href="#book" data-cta className="text-sm font-semibold text-brand hover:text-brand-dark">
-            Book a call
-          </a>
-        </div>
-      </header>
 
       <main>
         {/* Hero */}
-        <section className="bg-gradient-to-b from-brand/10 to-white py-14 md:py-20">
+        <section className="bg-gradient-to-b from-brand/10 to-white pt-32 pb-14 md:pt-40 md:pb-20">
           <div className="container mx-auto px-4 max-w-3xl text-center">
             <p className="text-brand font-semibold uppercase tracking-wide text-sm mb-4">
               Salesforce consultant and developer
             </p>
             <h1 className="text-3xl md:text-5xl font-bold leading-tight text-gray-900 mb-5">
-              Whatever you need built, fixed or connected in Salesforce, I do it myself
+              Hire a senior Salesforce consultant who does the building too
             </h1>
             <p className="text-lg text-gray-600 mb-8">
-              Sales Cloud, Service Cloud, Experience Cloud, custom apps, integrations and AI. You work with me
-              directly: one senior Salesforce developer, 10+ years on the platform.
+              Whatever you need built, fixed or connected in Salesforce, I do it myself. Sales Cloud, Service Cloud,
+              Experience Cloud, custom apps, integrations and AI, with 10+ years on the platform.
             </p>
             <BookButton />
             <p className="text-sm text-gray-500 mt-4">Fixed price and date agreed before any work starts.</p>
@@ -165,6 +206,11 @@ const SalesforceConsultant = () => {
                 <div key={b.title} className="bg-white rounded-xl border border-gray-100 p-6 shadow-sm">
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">{b.title}</h3>
                   <p className="text-gray-600">{b.body}</p>
+                  {b.link && (
+                    <Link to={b.link.path} className="text-brand font-semibold hover:underline inline-flex items-center gap-1 mt-3">
+                      {b.link.label} <ArrowRight size={16} />
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>
@@ -184,6 +230,13 @@ const SalesforceConsultant = () => {
                   <p className="text-gray-600 mb-3">{c.before}</p>
                   <p className="text-sm text-gray-500 mb-1 font-medium">After</p>
                   <p className="text-gray-800">{c.after}</p>
+                  <Link
+                    to={c.path}
+                    aria-label={`Read the case study: ${c.title}`}
+                    className="text-brand font-semibold hover:underline inline-flex items-center gap-1 mt-4"
+                  >
+                    Read the case study <ArrowRight size={16} />
+                  </Link>
                 </div>
               ))}
             </div>
@@ -242,8 +295,23 @@ const SalesforceConsultant = () => {
           </div>
         </section>
 
+        {/* FAQ */}
+        <section className="pb-12 md:pb-16">
+          <div className="container mx-auto px-4 max-w-3xl">
+            <h2 className="heading-md mb-8 text-gray-900">Questions people ask before hiring a Salesforce consultant</h2>
+            <div className="space-y-5">
+              {faqs.map((f) => (
+                <div key={f.q} className="bg-gray-50 rounded-xl p-6">
+                  <h3 className="font-semibold text-gray-900 mb-2">{f.q}</h3>
+                  <p className="text-gray-600">{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Book */}
-        <section id="book" className="py-12 md:py-16 bg-gray-50 scroll-mt-4">
+        <section id="book" className="py-12 md:py-16 bg-gray-50 scroll-mt-20">
           <div className="container mx-auto px-4 max-w-5xl">
             <h2 className="heading-md text-gray-900 mb-2 text-center">Tell me what you need in Salesforce</h2>
             <p className="text-gray-600 text-center mb-8">
@@ -304,11 +372,6 @@ const SalesforceConsultant = () => {
         </section>
       </main>
 
-      <footer className="py-6 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Meet The Mind Technologies ·{' '}
-        <a href="mailto:mitesh@meethemind.com" className="underline hover:text-brand">mitesh@meethemind.com</a> ·{' '}
-        <a href="/privacy-policy" className="underline hover:text-brand">Privacy Policy</a>
-      </footer>
     </>
   );
 };

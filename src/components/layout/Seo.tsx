@@ -28,6 +28,8 @@ const fitTitle = (title: string) =>
 const SERVICES = ['Services', '/services'] as const;
 const APPS = ['Apps', '/apps'] as const;
 const CRUMBS: Record<string, readonly [string, string, string]> = {
+  '/salesforce-consultant': [...SERVICES, 'Salesforce Consultant'],
+  '/salesforce-development': [...SERVICES, 'Salesforce Development'],
   '/agentforce': [...SERVICES, 'Agentforce'],
   '/agentforce-implementation': [...SERVICES, 'Agentforce Implementation'],
   '/apollo-io-salesforce-integration': [...SERVICES, 'Apollo.io Salesforce Integration'],

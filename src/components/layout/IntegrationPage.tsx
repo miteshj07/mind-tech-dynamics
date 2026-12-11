@@ -26,7 +26,7 @@ export interface IntegrationPageProps {
   cta: { heading: string; subheading: string; buttonText: string };
 }
 
-// Shared layout for the integration service pages (QuickBooks, Recurly, Chargent).
+// Shared layout for the service pages: the integrations (QuickBooks, Recurly, Chargent) and Salesforce development.
 const IntegrationPage = (p: IntegrationPageProps) => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 

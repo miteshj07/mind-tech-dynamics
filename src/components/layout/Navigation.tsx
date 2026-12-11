@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Menu, X, ChevronDown } from 'lucide-react';
 
 const SERVICE_LINKS = [
+  { name: 'Salesforce Consultant',     path: '/salesforce-consultant' },
+  { name: 'Salesforce Development',    path: '/salesforce-development' },
   { name: 'Agentforce Implementation', path: '/agentforce-implementation' },
   { name: 'B2B Lead-Gen Automation',   path: '/b2b-lead-generation' },
   { name: 'Apollo.io Integration',     path: '/apollo-io-salesforce-integration' },
@@ -114,7 +116,7 @@ const Navigation = () => {
 
           <Link
             to="/salesforce-health-check"
-            className="font-semibold text-brand border border-brand/40 px-4 py-2 rounded-full hover:bg-brand/5 transition-colors text-sm whitespace-nowrap"
+            className="hidden min-[1800px]:inline-block font-semibold text-brand border border-brand/40 px-4 py-2 rounded-full hover:bg-brand/5 transition-colors text-sm whitespace-nowrap"
           >
             Free Salesforce Health Check
           </Link>
