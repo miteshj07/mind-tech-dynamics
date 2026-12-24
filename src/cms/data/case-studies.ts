@@ -146,7 +146,7 @@ export const caseStudiesSection = {
       "location": "United States",
       "industry": "Education",
       "metric": "About $0.35 to answer a call, with every open request tracked to an owner and a deadline",
-      "image": "/blog/ai-phone-agent-cover.png",
+      "image": "https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?auto=format&fit=crop&w=500&q=60",
       "tags": [
         "Education",
         "Voice AI",
