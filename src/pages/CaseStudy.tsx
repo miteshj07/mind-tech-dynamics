@@ -31,6 +31,7 @@ const RELATED: Record<string, { label: string; path: string }> = {
   'one-click-microsoft-365-provisioning-from-salesforce': { label: 'How to provision Microsoft 365 from Salesforce with the Graph API', path: '/blog/provision-microsoft-365-from-salesforce-graph-api' },
   'a-student-self-service-portal-on-a-salesforce-site': { label: 'How we built a student portal on a Salesforce Site', path: '/blog/student-self-service-portal-salesforce-site' },
   'a-phone-readiness-interview-scored-in-salesforce': { label: 'Scoring an interview in Salesforce without AI math', path: '/blog/scoring-an-interview-in-salesforce-without-ai-math' },
+  'an-ai-phone-agent-that-answers-from-salesforce': { label: 'How we built the AI phone agent', path: '/blog/ai-phone-agent-university-salesforce' },
 };
 
 const describe = (s: CaseStudy) => {

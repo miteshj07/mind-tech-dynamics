@@ -139,6 +139,39 @@ export const caseStudiesSection = {
         "Answers that feed the decision pass through the Einstein Trust Layer, so they are not retained by the model provider or used for training",
         "Thin answers and borderline totals pull in a human reviewer, and an attempt to steer the score routes to a person"
       ]
+    },
+    {
+      "title": "An AI Phone Agent That Answers from Salesforce",
+      "client": "Private online university",
+      "location": "United States",
+      "industry": "Education",
+      "metric": "About $0.35 to answer a call, with every open request tracked to an owner and a deadline",
+      "image": "/blog/ai-phone-agent-cover.png",
+      "tags": [
+        "Education",
+        "Voice AI",
+        "Apex",
+        "Moodle"
+      ],
+      "challenge": "Calls went unanswered, callbacks were missed, and new students didn't know their next step after registering. Message-taking could not fix it, because many questions, such as whether an enrollment had been certified with the VA, needed a precise answer from the student's own record. A wrong answer there worries someone about their funding.",
+      "solution": "We built an AI phone agent on Retell that answers from Salesforce through a secure Apex endpoint. The agent handles the conversation, and Salesforce does the deciding: it checks who is calling before anything personal is said, applies the rules, reads live course progress from Moodle for certification questions, and returns approved wording. The agent can't change grades, payments, enrollment decisions or VA certifications. Anything it can't settle becomes a Salesforce case for the right department, due within one business day. Before production we ran 40 spoken test calls across 28 scenarios, then used the questions from 34 real calls on the test line to decide what to build next.",
+      "results": [
+        "Measured usage cost of about $0.35 a call, across 34 real calls on the test line averaging 1 minute 50 seconds. This is the cost to answer, not a savings total",
+        "180 components installed in production, with 106 automated tests passed and none failed",
+        "Callback requests can't be closed without a recorded outcome, and overdue ones go to a supervisor",
+        "Staff edit the approved answers in Salesforce, and a change is live on the next call",
+        "The line opens to callers in two steps: evenings and weekends first, then office-hours overflow"
+      ],
+      "images": [
+        {
+          "src": "/blog/ai-phone-agent-call-data-flow.png",
+          "caption": "What happens during one call: the agent talks, Salesforce checks and decides, and every call ends as an answer or a tracked request."
+        },
+        {
+          "src": "/blog/ai-phone-agent-va-certification-logic.png",
+          "caption": "How a VA certification question is answered. Salesforce checks each condition in order, and unusual cases always go to a person."
+        }
+      ]
     }
   ]
 };
